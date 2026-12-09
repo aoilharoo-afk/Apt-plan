@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>평택고덕 우미린 더 프리미어 84A 자금·옵션 플래너</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            sky: '#d8eaf1',
+                            deep: '#0e6ca5',
+                            blue: '#3B82F6',
+                            orange: '#FF8C00'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F1F5F9;
+            color: #0F172A;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @media (max-width: 1023px) {
+            body.tab-options-active {
+                padding-bottom: 195px;
+            }
+            body:not(.tab-options-active) {
+                padding-bottom: 96px;
+            }
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+        .option-card {
+            transition: all 0.15s ease;
+        }
+        .option-card.selected {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12);
+        }
+        @keyframes fadeOutSplash {
+            0% { opacity: 1; visibility: visible; }
+            75% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+        .splash-screen {
+            animation: fadeOutSplash 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="tab-options-active antialiased selection:bg-blue-200 selection:text-slate-900">
+
+    <!-- 오프닝 스플래시 -->
+    <div id="splash" class="splash-screen fixed inset-0 z-50 bg-[#FF8C00] flex flex-col items-center justify-center text-white pointer-events-none">
+        <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-4 shadow-lg">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
+        </div>
+        <div class="text-xs font-bold tracking-widest uppercase opacity-90 mb-1">GO-DEOK UMI LYNN</div>
+        <div class="text-2xl font-extrabold tracking-tight">평택고덕 우미린 84A</div>
+        <div class="text-xs mt-2 opacity-85">내 집 마련 자금 · 가계부 플래너</div>
+    </div>
+
+    <!-- 상단 고정 헤더 -->
+    <header class="bg-[#d8eaf1] border-b border-slate-300/80 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 pb-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-[11px] font-extrabold bg-[#0e6ca5] text-white px-2 py-0.5 rounded-md">84㎡A 전용</span>
+                        <span class="text-xs font-semibold text-slate-600">고덕국제화계획지구 Abc-33BL</span>
+                        <span class="text-[10px] font-bold bg-white/80 text-[#0e6ca5] px-2 py-0.5 rounded-full border border-slate-300/60">자동저장 ON</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">평택고덕 우미린 더 프리미어 자금 플래너</h1>
+                </div>
+
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                    <button onclick="resetAllOptions()" class="text-xs bg-slate-300 hover:bg-slate-400/80 text-slate-800 border border-slate-400/70 shadow-2xs px-3 py-2 rounded-lg transition flex items-center gap-1.5 font-semibold">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        옵션 초기화
+                    </button>
+                    <button id="copy-share-link-btn" onclick="copySummaryToClipboard()" type="button" class="text-xs bg-[#3B82F6] hover:bg-[#2563EB] text-white px-3 py-2 rounded-lg transition flex items-center gap-1.5 font-semibold shadow-xs">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        전체 현황 백업 복사
+                    </button>
+                </div>
+            </div>
+
+            <!-- PC 전용 상단 5단 내비게이션 탭 -->
+            <nav class="hidden lg:grid grid-cols-5 gap-1.5 mt-3.5 bg-white/65 p-1 rounded-xl border border-slate-300/70">
+                <button type="button" onclick="switchTab('options')" data-tab-btn="options" class="pc-tab-btn py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-[#0e6ca5] text-white shadow-xs">
+                    <span>① 옵션 견적</span>
+                </button>
+                <button type="button" onclick="switchTab('schedule')" data-tab-btn="schedule" class="pc-tab-btn py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/80">
+                    <span>② 납부 달력 · 스케줄</span>
+                </button>
+                <button type="button" onclick="switchTab('home')" data-tab-btn="home" class="pc-tab-btn py-2 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-[#0e6ca5] bg-blue-50/90 hover:bg-white">
+                    <span>🏠 종합 자금 요약</span>
+                </button>
+                <button type="button" onclick="switchTab('tax')" data-tab-btn="tax" class="pc-tab-btn py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/80">
+                    <span>④ 세금 · 부대비용</span>
+                </button>
+                <button type="button" onclick="switchTab('loan')" data-tab-btn="loan" class="pc-tab-btn py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/80">
+                    <span>⑤ 입주 후 대출 · 원리금</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-8">
+
+        <!-- =====================================================================
+             [탭 1] 옵션 견적
+        ===================================================================== -->
+        <section id="tab-options" class="tab-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- 좌측: 옵션 선택 영역 -->
+                <div class="lg:col-span-7 space-y-5">
+
+                    <!-- STEP 01 -->
+                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/90">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-blue-600 tracking-wider uppercase">STEP 01</span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">타입(층수) 및 발코니 확장</h2>
+                            </div>
+                            <span class="text-[11px] font-bold text-[#0e6ca5] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">필수 기본 선택</span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-xs font-bold text-slate-700 mb-2">공급 층수 구분 (분양가 기준)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="floor-selector"></div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2">발코니 확장 공사비 (라인별 상이)</label>
+                            <div class="grid grid-cols-2 gap-2.5" id="balcony-selector"></div>
+                            <div class="mt-2.5 bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-[11px] text-slate-600 leading-relaxed flex items-start gap-2">
+                                <span class="text-[#0e6ca5] font-bold mt-0.5">ⓘ</span>
+                                <span>발코니 확장 시 기본 제공: 현관-주방 팬트리(분리/통합 택1), 엔지니어드스톤 상판, 사각싱크볼+고급수전, 냉장고장, 안방드레스룸+화장대, 전동식 빨래건조대</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 02 -->
+                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/90">
+                        <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-blue-600 tracking-wider uppercase">STEP 02</span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">가전 옵션</h2>
+                            </div>
+                            <span class="text-[11px] font-bold text-[#0e6ca5] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">품목별 브랜드 교차 선택 가능</span>
+                        </div>
+                        <div class="space-y-4" id="appliance-options-container"></div>
+                    </div>
+
+                    <!-- STEP 03 -->
+                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/90">
+                        <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-blue-600 tracking-wider uppercase">STEP 03</span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">마감재 · 공간 특화 옵션</h2>
+                            </div>
+                            <span class="text-[11px] font-bold text-[#0e6ca5] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">패키지 자동 할인 적용</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5">
+                            <div id="living-pkg-box" class="border border-slate-200 rounded-xl p-3 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-extrabold text-slate-900">거실 패키지</span>
+                                    <span id="living-pkg-badge" class="hidden text-[10px] font-bold bg-[#3B82F6] text-white px-2 py-0.5 rounded-full">-30만 할인</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mb-2.5">우물천장+조명 · 아트월 · 시트판넬</p>
+                                <button type="button" id="btn-pkg-living" onclick="togglePackage('living')" class="w-full text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0e6ca5] text-white hover:bg-[#0b5684] transition">거실 패키지 일괄 담기</button>
+                            </div>
+
+                            <div id="kitchen-pkg-box" class="border border-slate-200 rounded-xl p-3 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-extrabold text-slate-900">주방 패키지</span>
+                                    <span id="kitchen-pkg-badge" class="hidden text-[10px] font-bold bg-[#3B82F6] text-white px-2 py-0.5 rounded-full">-40만 할인</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mb-2.5">고급주방특화 · 아일랜드장 특화</p>
+                                <button type="button" id="btn-pkg-kitchen" onclick="togglePackage('kitchen')" class="w-full text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0e6ca5] text-white hover:bg-[#0b5684] transition">주방 패키지 일괄 담기</button>
+                            </div>
+
+                            <div id="bath-pkg-box" class="border border-slate-200 rounded-xl p-3 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-extrabold text-slate-900">욕실 패키지</span>
+                                    <span id="bath-pkg-badge" class="hidden text-[10px] font-bold bg-[#3B82F6] text-white px-2 py-0.5 rounded-full">-20만 할인</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mb-2.5">부부욕실 특화 · 공용욕실 특화</p>
+                                <button type="button" id="btn-pkg-bath" onclick="togglePackage('bath')" class="w-full text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0e6ca5] text-white hover:bg-[#0b5684] transition">욕실 패키지 일괄 담기</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4" id="interior-options-container"></div>
+                    </div>
+                </div>
+
+                <!-- 우측: PC 전용 Sticky 총 필요 자금 요약 카드 -->
+                <div class="hidden lg:block lg:col-span-5 sticky top-32 space-y-4">
+                    <div class="bg-[#d8eaf1] text-slate-900 rounded-2xl p-6 shadow-sm border border-slate-300/80">
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span id="pc-summary-subtitle" class="font-semibold text-slate-600">84A 기준층 (10층 이상) · 일반라인(510만)</span>
+                            <span class="font-bold text-blue-700">부가세 포함</span>
+                        </div>
+                        <div class="flex items-baseline justify-between pb-4 border-b border-slate-900/10">
+                            <span class="text-sm font-extrabold text-slate-800">총 공급 대금 합계</span>
+                            <div>
+                                <span id="pc-total-price" class="text-3xl font-black tracking-tight text-slate-900">596,400,000</span>
+                                <span class="text-sm font-bold text-slate-700 ml-0.5">원</span>
+                            </div>
+                        </div>
+
+                        <div class="py-3.5 space-y-2 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600 font-medium">① 아파트 공급금액 (분양가)</span>
+                                <span id="pc-base-price" class="font-extrabold text-slate-900">591,300,000원</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600 font-medium">② 발코니 확장비 (<span id="pc-line-label">일반라인</span>)</span>
+                                <span id="pc-balcony-price" class="font-extrabold text-slate-900">5,100,000원</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600 font-medium">③ 유상옵션 선택 합계</span>
+                                <div class="text-right">
+                                    <span id="pc-option-price" class="font-extrabold text-blue-700">0원</span>
+                                    <span id="pc-discount-badge" class="hidden ml-1.5 text-[10px] font-bold bg-[#3B82F6] text-white px-1.5 py-0.5 rounded-full">할인 -0만</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 선택한 유상옵션 태그 목록 -->
+                        <div class="mt-2 pt-3.5 border-t border-slate-900/10">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-slate-700">선택된 유상옵션 (<span id="selected-count">0</span>개)</span>
+                            </div>
+                            <div id="selected-tags-list" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pr-1">
+                                <span class="text-xs text-slate-500 italic">선택된 추가 유상옵션이 없습니다.</span>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-900/10 flex items-center justify-between gap-2">
+                                <button type="button" onclick="switchTab('schedule')" class="text-xs bg-white/80 hover:bg-white text-[#0e6ca5] border border-slate-300 font-bold px-3 py-2 rounded-xl transition">
+                                    납부 달력 · 기록 →
+                                </button>
+                                <button type="button" onclick="copySummaryToClipboard()" class="text-xs bg-[#0e6ca5] hover:bg-[#0b5684] text-white font-bold px-3.5 py-2 rounded-xl shadow-xs transition flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                                    내역 복사
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             [탭 2] 납부 달력 · 계약금 분할(1차 1천만 / 2차 나머지) · 실제 입금 기록장
+        ===================================================================== -->
+        <section id="tab-schedule" class="tab-panel hidden space-y-5">
+
+            <!-- 상단 진행률 배너 (실제 납부 완료 금액 기준 퍼센트) -->
+            <div class="bg-[#d8eaf1] rounded-2xl p-5 border border-slate-300/80 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-3">
+                    <div>
+                        <span class="inline-block text-[11px] font-extrabold text-[#0e6ca5] bg-white/85 px-2.5 py-0.5 rounded-full mb-1">
+                            💰 총 자금 납부 달성률 (분양가 + 옵션 + 세금/부대비용 기준)
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+                            납부 완료 <span id="paid-total-display" class="text-[#0e6ca5]">0원</span>
+                            <span class="text-xs sm:text-sm font-bold text-slate-600 ml-1">/ 총 <span id="all-target-display">602,210,400원</span></span>
+                        </h2>
+                    </div>
+                    <div class="bg-white/90 px-4 py-2 rounded-xl border border-slate-200/90 text-right self-start sm:self-auto">
+                        <div class="text-[11px] font-semibold text-slate-500">앞으로 남은 잔여 자금</div>
+                        <div id="remaining-total-display" class="text-lg font-black text-slate-900">602,210,400원</div>
+                    </div>
+                </div>
+
+                <!-- 납부 금액 기준 진행률 바 -->
+                <div>
+                    <div class="flex justify-between text-xs font-extrabold mb-1.5">
+                        <span class="text-[#0e6ca5]" id="paid-percent-label">납부 진행률 0.0%</span>
+                        <span class="text-slate-600" id="paid-count-label">완료된 납부 기록 0건</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-white/85 rounded-full overflow-hidden border border-slate-300/70 p-0.5">
+                        <div id="paid-progress-bar" class="h-full bg-[#3B82F6] rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                <!-- 좌측: 납부 달력 & 실제 입금 기록 입력 폼 (5칸) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <button type="button" onclick="changeCalendarMonth(-1)" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 font-bold">◀</button>
+                            <div class="text-center">
+                                <h3 id="calendar-month-title" class="text-base font-extrabold text-slate-900">2026년 12월</h3>
+                                <span class="text-[11px] text-slate-400">파란 점: 입금 완료일 · 연파랑: 예정일</span>
+                            </div>
+                            <button type="button" onclick="changeCalendarMonth(1)" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 font-bold">▶</button>
+                        </div>
+
+                        <!-- 주요 월 빠른 이동 -->
+                        <div class="flex flex-wrap gap-1 mb-3 pb-3 border-b border-slate-100">
+                            <button type="button" onclick="jumpToScheduleDate(2026, 12)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">26.12(현재)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2027, 1)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">27.01</button>
+                            <button type="button" onclick="jumpToScheduleDate(2027, 6)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도1(27.06)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2028, 1)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도2(28.01)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2028, 9)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도3(28.09)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2029, 5)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도4(29.05)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2029, 11)" class="text-[11px] font-semibold bg-blue-100 text-[#0e6ca5] px-2 py-1 rounded-md">입주(29.11)</button>
+                        </div>
+
+                        <!-- 요일 헤더 -->
+                        <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 mb-1.5">
+                            <span class="text-rose-500">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="text-blue-500">토</span>
+                        </div>
+                        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+
+                        <!-- 이달의 예정 & 납부완료 내역 -->
+                        <div id="calendar-month-events" class="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs"></div>
+                    </div>
+
+                    <!-- 직접 입금/부대비용 기록 추가 카드 -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-slate-900">✍️ 실제 입금 · 부대비용 직접 기록</h3>
+                            <span class="text-[10px] font-bold text-[#0e6ca5] bg-blue-50 px-2 py-0.5 rounded-full">달력·종합홈 자동반영</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500">줍줍 계약금 1·2차, 취득세, 법무사비, 옵션 계약금 등 실제 입금한 날짜와 금액을 기록하세요.</p>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">입금 날짜</label>
+                                <input type="date" id="custom-pay-date" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold focus:outline-none focus:border-[#3B82F6]">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">항목 구분</label>
+                                <select id="custom-pay-category" onchange="onCustomCategoryChange()" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold bg-white focus:outline-none focus:border-[#3B82F6]">
+                                    <option value="계약금 1차">계약금 1차 (1천만)</option>
+                                    <option value="계약금 2차">계약금 2차 (나머지)</option>
+                                    <option value="중도금 자납">중도금 자납분</option>
+                                    <option value="잔금 납부">잔금 납부</option>
+                                    <option value="취득세 납부">취득세 납부 (부대비용)</option>
+                                    <option value="등기·법무사비">등기·법무사비 (부대비용)</option>
+                                    <option value="기타 부대비용">기타 부대비용 (이사/청소 등)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">입금 금액 (원)</label>
+                                <input type="number" id="custom-pay-amount" placeholder="예: 10000000" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-bold focus:outline-none focus:border-[#3B82F6]">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">메모 (선택)</label>
+                                <input type="text" id="custom-pay-memo" placeholder="예: 줍줍 1차 계약금 이체" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 focus:outline-none focus:border-[#3B82F6]">
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="addCustomPaymentLog()" class="w-full bg-[#0e6ca5] hover:bg-[#0b5684] text-white text-xs font-extrabold py-2.5 rounded-xl shadow-xs transition">
+                            + 납부 완료 내역으로 등록하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 우측: 회차별 현금 스케줄(계약금 1·2차 분할 + 부대비용 포함) & 완료 장부 (7칸) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900">회차별 현금 납부 체크리스트 (계약금 1·2차 분할)</h3>
+                                <p class="text-[11px] text-slate-500">우측 체크박스를 누르면 원하는 입금 날짜로 즉시 '납부 완료' 처리됩니다.</p>
+                            </div>
+                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl">
+                                <input type="checkbox" id="mid-loan-toggle" checked onchange="recalculateAll()" class="w-4 h-4 accent-[#0e6ca5] rounded">
+                                <span class="text-xs font-bold text-slate-700">중도금(60%) 대출 실행</span>
+                            </label>
+                        </div>
+
+                        <!-- 요약 3박스 -->
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
+                                <div class="text-[10px] font-semibold text-slate-500">계약금 합계 (10%)</div>
+                                <div id="sched-down-total" class="text-xs sm:text-sm font-black text-slate-900 mt-0.5">59,640,000원</div>
+                            </div>
+                            <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5">
+                                <div class="text-[10px] font-semibold text-[#0e6ca5]">입주 잔금 (30%)</div>
+                                <div id="sched-final-cash" class="text-xs sm:text-sm font-black text-[#0e6ca5] mt-0.5">178,920,000원</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
+                                <div class="text-[10px] font-semibold text-slate-500">예상 세금·등기비</div>
+                                <div id="sched-tax-cash" class="text-xs sm:text-sm font-black text-slate-900 mt-0.5">5,810,400원</div>
+                            </div>
+                        </div>
+
+                        <!-- 회차 리스트 -->
+                        <div id="payment-schedule-list" class="space-y-2"></div>
+                    </div>
+
+                    <!-- 내가 기록한 납부 완료 장부 리스트 -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-extrabold text-slate-900">📋 납부 완료 기록 내역 (달력 연동)</h3>
+                            <span id="ledger-total-badge" class="text-xs font-extrabold text-[#0e6ca5]">총 0원 납부됨</span>
+                        </div>
+                        <div id="payment-ledger-list" class="space-y-2 text-xs">
+                            <div class="text-slate-400 italic text-center py-4">아직 납부 완료로 기록된 내역이 없습니다. 위 체크리스트를 누르거나 날짜·금액을 직접 등록해 보세요!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             [탭 3] 종합 자금 요약 (납부 완료 vs 잔여 필요 자금 반영 대시보드)
+        ===================================================================== -->
+        <section id="tab-home" class="tab-panel hidden space-y-5">
+            <!-- 상단 총괄 배너 -->
+            <div class="bg-[#d8eaf1] rounded-2xl p-6 border border-slate-300/80 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold bg-[#0e6ca5] text-white px-2.5 py-1 rounded-lg">종합 자금 리포트</span>
+                    <span id="home-spec-badge" class="text-xs font-bold text-slate-700">84A 기준층 · 일반라인 · 옵션 0개</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3 pt-3 border-t border-slate-900/10">
+                    <div>
+                        <div class="text-xs text-slate-600 font-semibold">총 취득 소요 자금 (공급대금+세금·등기비+중도금이자)</div>
+                        <div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-0.5">
+                            <span id="home-grand-total">602,210,400</span><span class="text-base font-bold ml-0.5">원</span>
+                        </div>
+                    </div>
+                    <div class="bg-white/80 rounded-xl p-3.5 border border-slate-300/70">
+                        <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                            <span>현재까지 납부 완료액</span>
+                            <span id="home-paid-pct" class="text-[#0e6ca5] font-extrabold">0.0% 완료</span>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <span id="home-paid-amount" class="text-lg font-black text-[#0e6ca5]">0원</span>
+                            <span class="text-xs font-bold text-slate-500">남은 돈 <strong id="home-remain-amount" class="text-slate-900">602,210,400원</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3단계 시간 흐름별 자금 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- 단계 1 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-extrabold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">1단계 · 입주 전 계약~중도</span>
+                            <button type="button" onclick="switchTab('schedule')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">달력·체크 →</button>
+                        </div>
+                        <div class="text-sm font-bold text-slate-700">계약금(1·2차) 및 자납 현금</div>
+                        <div id="home-step1-cash" class="text-2xl font-black text-slate-900 mt-1">59,640,000원</div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                        <div class="flex justify-between"><span>계약금 1차 (정액)</span><span class="font-semibold text-slate-700">10,000,000원</span></div>
+                        <div class="flex justify-between"><span>계약금 2차 (나머지)</span><span id="home-step1-down2" class="font-semibold text-slate-700">49,640,000원</span></div>
+                        <div class="flex justify-between"><span>중도금 (60%)</span><span id="home-step1-mid" class="font-semibold text-blue-600">대출 실행 (자납 0원)</span></div>
+                    </div>
+                </div>
+
+                <!-- 단계 2 -->
+                <div class="bg-white rounded-2xl p-5 border-2 border-[#3B82F6]/60 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-extrabold text-[#0e6ca5] bg-blue-50 px-2.5 py-0.5 rounded-full">2단계 · 입주 시점 (2029.11)</span>
+                            <button type="button" onclick="switchTab('tax')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">세금 상세 →</button>
+                        </div>
+                        <div class="text-sm font-bold text-slate-700">입주 시 총 필요 자금 (잔금+세금+이자)</div>
+                        <div id="home-step2-cash" class="text-2xl font-black text-[#0e6ca5] mt-1">184,730,400원</div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                        <div class="flex justify-between"><span>잔금 (30%)</span><span id="home-step2-bal" class="font-semibold text-slate-700">178,920,000원</span></div>
+                        <div class="flex justify-between"><span>취득세 + 등기부대비용</span><span id="home-step2-tax" class="font-semibold text-slate-700">5,810,400원</span></div>
+                        <div class="flex justify-between"><span>중도금 대출 예상 이자</span><span id="home-step2-midint" class="font-semibold text-slate-700">0원</span></div>
+                    </div>
+                </div>
+
+                <!-- 단계 3 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">3단계 · 입주 후 매월 지출</span>
+                            <button type="button" onclick="switchTab('loan')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">대출 설정 →</button>
+                        </div>
+                        <div class="text-sm font-bold text-slate-700">예상 월 대출 원리금 상환액</div>
+                        <div id="home-step3-monthly" class="text-2xl font-black text-slate-900 mt-1">1,432,246원<span class="text-xs font-semibold text-slate-500"> /월</span></div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                        <div class="flex justify-between"><span>설정 대출 원금</span><span id="home-step3-principal" class="font-semibold text-slate-700">300,000,000원</span></div>
+                        <div class="flex justify-between"><span>적용 금리 · 기간</span><span id="home-step3-terms" class="font-semibold text-slate-700">연 4.0% · 30년</span></div>
+                        <div class="flex justify-between"><span>총 필요 자기자본(대출 제외)</span><span id="home-step3-netcash" class="font-extrabold text-[#0e6ca5]">302,210,400원</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             [탭 4] 세금 · 부대비용 계산기
+        ===================================================================== -->
+        <section id="tab-tax" class="tab-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4">
+                    <div>
+                        <span class="text-[11px] font-extrabold text-blue-600 uppercase">TAX & REGISTRATION</span>
+                        <h2 class="text-lg font-extrabold text-slate-900">취득세 및 소유권 이전 부대비용</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">선택하신 분양가 + 발코니 확장 + 유상옵션 합산 금액 기준</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">주택 보유 수 및 감면 조건 선택</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <button type="button" onclick="setTaxType('first')" id="tax-btn-first" class="tax-type-btn p-3 rounded-xl border-2 border-[#3B82F6] bg-blue-50 text-left transition">
+                                <div class="text-xs font-extrabold text-[#0e6ca5]">생애최초 구입</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5">취득세 최대 200만 감면</div>
+                            </button>
+                            <button type="button" onclick="setTaxType('one')" id="tax-btn-one" class="tax-type-btn p-3 rounded-xl border border-slate-200 bg-white text-left transition">
+                                <div class="text-xs font-extrabold text-slate-800">1주택자 (일반)</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">6억 이하 1.1% / 초과 누진</div>
+                            </button>
+                            <button type="button" onclick="setTaxType('multi')" id="tax-btn-multi" class="tax-type-btn p-3 rounded-xl border border-slate-200 bg-white text-left transition">
+                                <div class="text-xs font-extrabold text-slate-800">2주택 이상</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">비규제 2주택 1~3% / 중과 8.4%</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 text-xs space-y-1.5 text-slate-600">
+                        <div class="font-bold text-slate-800">💡 84A 취득세 구간 핵심 포인트</div>
+                        <p>• 전용 84㎡(국민주택규모)는 <strong>농어촌특별세가 면제</strong>되어 취득세(1~3%) + 지방교육세(0.1~0.3%)만 부과됩니다.</p>
+                        <p>• 옵션 포함 총액이 <strong>6억 원 이하이면 1.1%</strong>, 6억 원을 넘으면 초과분에 따라 1.1%~1.3%대로 서서히 올라갑니다.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-[#d8eaf1] rounded-2xl p-6 border border-slate-300/80 shadow-xs space-y-3">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-600">취득세 과세표준 (분양가+확장+옵션)</span>
+                        <span id="tax-base-amount" class="font-extrabold text-slate-900">596,400,000원</span>
+                    </div>
+                    <div class="flex items-baseline justify-between pb-3.5 border-b border-slate-900/10">
+                        <span class="text-sm font-extrabold text-slate-800">입주 시 예상 세금 · 등기비 합계</span>
+                        <div class="text-2xl sm:text-3xl font-black text-[#0e6ca5]">
+                            <span id="tax-grand-total">5,810,400</span><span class="text-sm font-bold text-slate-700 ml-0.5">원</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-xs pt-1">
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">① 취득세 본세 (<span id="tax-rate-label">1.0%</span>)</span>
+                            <span id="tax-main-val" class="font-bold text-slate-900">5,964,000원</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">② 지방교육세 (취득세의 10%)</span>
+                            <span id="tax-edu-val" class="font-bold text-slate-900">596,400원</span>
+                        </div>
+                        <div id="tax-discount-row" class="flex justify-between text-blue-700 font-bold">
+                            <span>③ 생애최초 취득세 감면</span>
+                            <span id="tax-discount-val">-2,000,000원</span>
+                        </div>
+                        <div class="pt-2 border-t border-slate-900/10 flex justify-between">
+                            <span class="text-slate-600">④ 소유권 이전 등기 부대비용 (추산)</span>
+                            <span id="tax-reg-val" class="font-bold text-slate-900">1,250,000원</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500">※ 실제 세금이나 등기비를 납부하셨다면 [② 납부 달력·스케줄] 탭에서 납부 완료로 기록해 잔여 자금에서 차감하실 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             [탭 5] 입주 후 대출 · 중도금 이자 & 월 원리금 시뮬레이터
+        ===================================================================== -->
+        <section id="tab-loan" class="tab-panel hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                <!-- 파트 A: 중도금 대출 이자 예상기 -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4">
+                    <div>
+                        <span class="text-[11px] font-extrabold text-blue-600 uppercase">PART A · 입주 전후 정산</span>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">중도금 대출 예상 이자</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">중도금 1~4차(총 60%) 실행 후 입주 시점(2029.11)까지 누적 이자</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span class="text-slate-700">중도금 대출 예상 금리 (연 %)</span>
+                            <span id="mid-rate-display" class="text-[#0e6ca5] font-extrabold">연 4.0%</span>
+                        </div>
+                        <input type="range" id="mid-rate-slider" min="2.0" max="7.0" step="0.1" value="4.0" oninput="recalculateAll()" class="w-full accent-[#0e6ca5]">
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                            <span>2.0%</span><span>4.0%</span><span>7.0%</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#d8eaf1]/70 rounded-xl p-4 border border-slate-300/70 space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-600">중도금 대출 총 원금 (60%)</span>
+                            <span id="mid-loan-principal" class="font-bold text-slate-900">357,840,000원</span>
+                        </div>
+                        <div class="flex justify-between items-baseline pt-2 border-t border-slate-900/10">
+                            <span class="text-xs font-extrabold text-slate-800">입주 시 총 예상 누적 이자</span>
+                            <span id="mid-loan-total-interest" class="text-xl font-black text-[#0e6ca5]">21,768,600원</span>
+                        </div>
+                    </div>
+
+                    <div id="mid-interest-breakdown" class="space-y-1.5 text-[11px] text-slate-600"></div>
+                </div>
+
+                <!-- 파트 B: 입주 시 잔금대출(주담대) 월 원리금 계산기 -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs space-y-4">
+                    <div>
+                        <span class="text-[11px] font-extrabold text-blue-600 uppercase">PART B · 입주 후 매월 상환</span>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">잔금대출(주택담보대출) 월 원리금 시뮬레이터</h2>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">대출 상품 프리셋 빠른 선택</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="applyLoanPreset(2.8, 30)" class="p-2.5 rounded-xl border border-slate-200 hover:border-[#3B82F6] hover:bg-blue-50/50 text-left transition">
+                                <div class="text-xs font-extrabold text-slate-800">신생아·디딤돌</div>
+                                <div class="text-[11px] text-[#0e6ca5] font-bold">연 2.8% · 30년</div>
+                            </button>
+                            <button type="button" onclick="applyLoanPreset(4.0, 30)" class="p-2.5 rounded-xl border border-slate-200 hover:border-[#3B82F6] hover:bg-blue-50/50 text-left transition">
+                                <div class="text-xs font-extrabold text-slate-800">보금자리론</div>
+                                <div class="text-[11px] text-[#0e6ca5] font-bold">연 4.0% · 30년</div>
+                            </button>
+                            <button type="button" onclick="applyLoanPreset(4.5, 40)" class="p-2.5 rounded-xl border border-slate-200 hover:border-[#3B82F6] hover:bg-blue-50/50 text-left transition">
+                                <div class="text-xs font-extrabold text-slate-800">시중 주담대</div>
+                                <div class="text-[11px] text-[#0e6ca5] font-bold">연 4.5% · 40년</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-slate-700">대출 희망 원금</span>
+                                <span id="loan-amount-label" class="text-[#0e6ca5] font-extrabold">3억 0,000만 원</span>
+                            </div>
+                            <input type="range" id="loan-amount-slider" min="50000000" max="500000000" step="10000000" value="300000000" oninput="recalculateAll()" class="w-full accent-[#0e6ca5]">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>5천만</span><span>3억</span><span>5억</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-slate-700">대출 금리 (연 %)</span>
+                                <span id="loan-rate-label" class="text-[#0e6ca5] font-extrabold">연 4.0%</span>
+                            </div>
+                            <input type="range" id="loan-rate-slider" min="1.5" max="7.5" step="0.1" value="4.0" oninput="recalculateAll()" class="w-full accent-[#0e6ca5]">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>1.5%</span><span>4.0%</span><span>7.5%</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">대출 상환 기간</label>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button type="button" onclick="setLoanYears(20)" id="loan-yr-20" class="loan-yr-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600">20년</button>
+                                <button type="button" onclick="setLoanYears(30)" id="loan-yr-30" class="loan-yr-btn py-1.5 rounded-lg border-2 border-[#3B82F6] bg-blue-50 text-xs font-extrabold text-[#0e6ca5]">30년</button>
+                                <button type="button" onclick="setLoanYears(40)" id="loan-yr-40" class="loan-yr-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600">40년</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">상환 방식</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" onclick="setLoanMethod('equal_pi')" id="loan-mt-equal_pi" class="loan-mt-btn py-1.5 rounded-lg border-2 border-[#3B82F6] bg-blue-50 text-xs font-extrabold text-[#0e6ca5]">원리금균등</button>
+                                <button type="button" onclick="setLoanMethod('equal_p')" id="loan-mt-equal_p" class="loan-mt-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600">원금균등 (첫달)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#d8eaf1] rounded-2xl p-5 border border-slate-300/80">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-900/10">
+                            <div>
+                                <div class="text-xs font-bold text-slate-600">매월 예상 대출 상환액 (<span id="loan-method-desc">원리금균등</span>)</div>
+                                <div class="text-2xl sm:text-3xl font-black text-slate-900 mt-0.5">
+                                    <span id="monthly-payment-result">1,432,246</span><span class="text-sm font-bold ml-0.5">원 / 월</span>
+                                </div>
+                            </div>
+                            <div class="bg-white/85 px-3.5 py-2 rounded-xl border border-slate-200/80 text-xs">
+                                <div class="text-slate-500">대출 제외 순수 필요 자기자본</div>
+                                <div id="net-equity-needed" class="font-black text-[#0e6ca5] text-sm mt-0.5">302,210,400원</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-3 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">첫 달 원금 상환분</span>
+                                <span id="monthly-first-principal" class="font-bold text-slate-900">432,246원</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">첫 달 이자 납부분</span>
+                                <span id="monthly-first-interest" class="font-bold text-blue-700">1,000,000원</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         모바일 전용 [탭 1 옵션 견적] 쇼핑몰 장바구니형 아코디언 바
+    ===================================================================== -->
+    <div id="mobile-sheet-backdrop" onclick="toggleMobileSheet(false)" class="lg:hidden fixed inset-0 bg-slate-900/30 backdrop-blur-[1px] z-30 hidden transition-opacity"></div>
+
+    <div id="mobile-cart-bar" class="lg:hidden fixed bottom-[68px] inset-x-0 bg-[#d8eaf1] text-slate-900 shadow-[0_-6px_20px_rgba(15,23,42,0.12)] border-t border-slate-300/90 rounded-t-2xl z-40 transition-all">
+        <button type="button" onclick="toggleMobileSheet()" class="w-full pt-1.5 pb-1 flex flex-col items-center justify-center focus:outline-none">
+            <span class="w-9 h-1 rounded-full bg-slate-400/60 mb-0.5"></span>
+            <div class="flex items-center gap-1 text-[10px] font-bold text-[#0e6ca5]">
+                <span id="mobile-sheet-toggle-text">선택 내역 상세보기</span>
+                <svg id="mobile-sheet-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
+                </svg>
+            </div>
+        </button>
+
+        <div id="mobile-sheet-detail" class="hidden px-4 pt-2 pb-3 border-b border-slate-900/10 max-h-[50vh] overflow-y-auto space-y-3">
+            <div class="bg-white/75 rounded-xl p-3 space-y-1.5 text-xs border border-slate-200/80">
+                <div class="flex justify-between items-center text-[11px] text-slate-500 pb-1 border-b border-slate-200/70">
+                    <span id="mobile-detail-floor">84A 기준층 (10층 이상) · 일반라인</span>
+                    <span class="text-blue-700 font-bold">부가세 포함</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                    <span>① 아파트 분양가</span>
+                    <span id="mobile-detail-base" class="font-bold text-slate-900">591,300,000원</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                    <span>② 발코니 확장비</span>
+                    <span id="mobile-detail-balcony" class="font-bold text-slate-900">5,100,000원</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                    <span>③ 유상옵션 합계</span>
+                    <span id="mobile-detail-option" class="font-extrabold text-blue-700">0원</span>
+                </div>
+            </div>
+
+            <div>
+                <div class="text-[11px] font-bold text-slate-700 mb-1.5">
+                    선택된 유상옵션 (<span id="mobile-selected-count">0</span>개)
+                </div>
+                <div id="mobile-selected-tags-list" class="flex flex-wrap gap-1.5">
+                    <span class="text-xs text-slate-500 italic">선택된 추가 유상옵션이 없습니다.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-5 py-2.5 flex items-center justify-between">
+            <div onclick="toggleMobileSheet()" class="cursor-pointer">
+                <div class="text-[11px] text-slate-600 font-medium">총 공급 대금 (옵션 <span id="mobile-opt-price" class="text-blue-700 font-bold">0원</span> 포함)</div>
+                <div class="text-lg font-extrabold tracking-tight text-slate-900" id="mobile-total-price">596,400,000원</div>
+            </div>
+            <button type="button" onclick="copySummaryToClipboard()" class="bg-[#0e6ca5] hover:bg-[#0b5684] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                내역 복사
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         모바일 전용 가계부형 하단 5탭 고정 내비게이션 바 (B안: 중앙 종합홈 강조)
+    ===================================================================== -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 h-[68px] bg-white/95 backdrop-blur-md border-t border-slate-200 z-40 px-2 pb-1 grid grid-cols-5 items-center shadow-[0_-2px_10px_rgba(15,23,42,0.05)]">
+        <button type="button" onclick="switchTab('options')" data-mob-tab="options" class="mob-tab-btn flex flex-col items-center justify-center gap-0.5 text-[#0e6ca5] font-extrabold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+            <span class="text-[10px]">옵션견적</span>
+        </button>
+
+        <button type="button" onclick="switchTab('schedule')" data-mob-tab="schedule" class="mob-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-semibold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <span class="text-[10px]">납부달력</span>
+        </button>
+
+        <button type="button" onclick="switchTab('home')" data-mob-tab="home" class="mob-tab-btn flex flex-col items-center justify-center -mt-4">
+            <div id="mob-home-circle" class="w-12 h-12 rounded-full bg-[#0e6ca5] text-white shadow-md flex items-center justify-center border-4 border-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            </div>
+            <span class="text-[10px] font-extrabold text-[#0e6ca5] mt-0.5">종합홈</span>
+        </button>
+
+        <button type="button" onclick="switchTab('tax')" data-mob-tab="tax" class="mob-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-semibold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path></svg>
+            <span class="text-[10px]">세금·비용</span>
+        </button>
+
+        <button type="button" onclick="switchTab('loan')" data-mob-tab="loan" class="mob-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-semibold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+            <span class="text-[10px]">대출·원리금</span>
+        </button>
+    </nav>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+        저장되었습니다!
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. 기본 데이터 정의 (84A 분양가, 발코니, 가전/마감 옵션)
+        // =========================================================================
+        const STORAGE_KEY = 'umi_lynn_84a_planner_v2';
+
+        const FLOOR_DATA = [
+            { id: 'f1', label: '1층', total: 534300000 },
+            { id: 'f2', label: '2층', total: 549500000 },
+            { id: 'f3', label: '3층', total: 562400000 },
+            { id: 'f4', label: '4층', total: 571800000 },
+            { id: 'f59', label: '5~9층', total: 584200000 },
+            { id: 'f10', label: '10층 이상', total: 591300000 }
+        ];
+
+        const BALCONY_DATA = [
+            { id: 'normal', label: '일반라인 (1~3호)', price: 5100000, desc: '기본 확장형' },
+            { id: 'side', label: '측세대 (4호라인)', price: 7800000, desc: '측면 발코니 추가 확장' }
+        ];
+
+        const APPLIANCE_GROUPS = [
+            {
+                id: 'aircon',
+                title: '시스템 에어컨',
+                baseNote: '기본: 천장형 에어컨 미시공',
+                items: [
+                    { id: 'ac_none', name: '미선택', sub: '에어컨 미시공', price: 0 },
+                    { id: 'ac_3', name: '일반형 · 3대', sub: '거실 · 안방 · 주방', price: 5900000 },
+                    { id: 'ac_5', name: '일반형 · 5대', sub: '거실 · 안방 · 주방 · 침실1 · 침실2', price: 8900000 },
+                    { id: 'ac_p3', name: '고급형(공기청정) · 3대', sub: '거실 · 안방 · 주방', price: 6500000 },
+                    { id: 'ac_p5', name: '고급형(공기청정) · 5대', sub: '거실 · 안방 · 주방 · 침실1 · 침실2', price: 9900000 }
+                ]
+            },
+            {
+                id: 'induction',
+                title: '3구 인덕션 (하이브리드/인덕션)',
+                baseNote: '기본: 3구 가스쿡탑',
+                items: [
+                    { id: 'ind_none', name: '미선택', sub: '기본 가스쿡탑 유지', price: 0 },
+                    { id: 'ind_ss', name: '인덕션 (삼성전자)', sub: '비스포크 인덕션', price: 1100000 },
+                    { id: 'ind_lg', name: '인덕션 (LG전자)', sub: '디오스 인덕션', price: 1200000 }
+                ]
+            },
+            {
+                id: 'oven',
+                title: '전기오븐레인지',
+                baseNote: '기본: 수납장 제공',
+                items: [
+                    { id: 'ovn_none', name: '미선택', sub: '기본 수납장', price: 0 },
+                    { id: 'ovn_ss', name: '전기오븐레인지 (삼성전자)', sub: '비스포크 직화오븐', price: 650000 },
+                    { id: 'ovn_lg', name: '광파오븐레인지 (LG전자)', sub: '디오스 광파오븐', price: 700000 }
+                ]
+            },
+            {
+                id: 'dishwasher',
+                title: '식기세척기 (빌트인)',
+                baseNote: '기본: 하부장 수납공간',
+                items: [
+                    { id: 'dw_none', name: '미선택', sub: '기본 하부장', price: 0 },
+                    { id: 'dw_ss', name: '식기세척기 (삼성전자)', sub: '14인용 빌트인', price: 1250000 },
+                    { id: 'dw_lg', name: '식기세척기 (LG전자)', sub: '디오스 오브제 14인용', price: 1350000 }
+                ]
+            },
+            {
+                id: 'fridge',
+                title: '빌트인 냉장고 / 김치냉장고',
+                baseNote: '기본: 일반 냉장고장 (가전 미포함)',
+                items: [
+                    { id: 'fr_none', name: '미선택', sub: '냉장고장만 제공', price: 0 },
+                    { id: 'fr_ss', name: '키친핏 냉장+김치+변온 (삼성)', sub: '비스포크 1도어 3세트', price: 4800000 },
+                    { id: 'fr_lg', name: '컨버터블 냉장+김치+냉동 (LG)', sub: '오브제컬렉션 3세트', price: 5100000 }
+                ]
+            }
+        ];
+
+        const INTERIOR_GROUPS = [
+            {
+                id: 'flooring',
+                title: '바닥재 마감 특화',
+                baseNote: '기본: 일반 강마루',
+                items: [
+                    { id: 'fl_none', name: '미선택', sub: '기본 강마루 유지', price: 0 },
+                    { id: 'fl_wide', name: '광폭 강마루 (전체)', sub: '거실·주방·복도·침실 전체', price: 2400000 },
+                    { id: 'fl_tile', name: '포세린 타일 (거실·주방·복도)', sub: '침실 광폭 강마루 포함', price: 4900000 }
+                ]
+            },
+            {
+                id: 'mid_door',
+                title: '현관 중문',
+                baseNote: '기본: 중문 미시공',
+                items: [
+                    { id: 'md_none', name: '미선택', sub: '중문 없음', price: 0 },
+                    { id: 'md_yes', name: '현관 중문 (3연동/슬라이딩)', sub: '알루미늄 슬림 프레임 + 강화유리', price: 1450000 }
+                ]
+            },
+            {
+                id: 'living_spec',
+                title: '거실 특화 옵션 (패키지 대상)',
+                baseNote: '개별 선택 또는 상단 거실 패키지 일괄 할인(-30만)',
+                multi: true,
+                items: [
+                    { id: 'lv_ceiling', name: '우물천장 + 간접조명', sub: '거실·주방 라인조명 포함', price: 1600000, pkg: 'living' },
+                    { id: 'lv_artwall', name: '거실 대형 아트월', sub: '포세린 타일 아트월 마감', price: 1800000, pkg: 'living' },
+                    { id: 'lv_sheet', name: '복도·거실 시트판넬 마감', sub: '벽지 대신 고급 인테리어 필름/판넬', price: 1500000, pkg: 'living' }
+                ]
+            },
+            {
+                id: 'kitchen_spec',
+                title: '주방 특화 옵션 (패키지 대상)',
+                baseNote: '개별 선택 또는 상단 주방 패키지 일괄 할인(-40만)',
+                multi: true,
+                items: [
+                    { id: 'kt_luxury', name: '고급 주방 특화', sub: '세라믹 상판·벽체 + 고급 후드/수전', price: 4200000, pkg: 'kitchen' },
+                    { id: 'kt_island', name: '아일랜드장 · 수납 특화', sub: '대면형 아일랜드 및 장식장', price: 2100000, pkg: 'kitchen' }
+                ]
+            },
+            {
+                id: 'bath_spec',
+                title: '욕실 특화 옵션 (패키지 대상)',
+                baseNote: '개별 선택 또는 상단 욕실 패키지 일괄 할인(-20만)',
+                multi: true,
+                items: [
+                    { id: 'bt_master', name: '부부욕실 특화', sub: '비데일체형 양변기 + 고급 타일/수전', price: 1900000, pkg: 'bath' },
+                    { id: 'bt_common', name: '공용욕실 특화', sub: '조적 파티션 + 매립수전/고급 도기', price: 1700000, pkg: 'bath' }
+                ]
+            },
+            {
+                id: 'closet',
+                title: '침실 붙박이장',
+                baseNote: '기본: 안방 드레스룸만 제공',
+                items: [
+                    { id: 'cl_none', name: '미선택', sub: '추가 붙박이장 없음', price: 0 },
+                    { id: 'cl_1', name: '파우더형 붙박이장 (침실 1개소)', sub: '작은방 1개소 선택 설치', price: 1400000 },
+                    { id: 'cl_2', name: '붙박이장 (침실 2개소 전체)', sub: '침실1 + 침실2 모두 설치', price: 2600000 }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. 상태 관리 및 브라우저 자동저장(localStorage)
+        // =========================================================================
+        const todayObj = new Date();
+        const todayISO = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}-${String(todayObj.getDate()).padStart(2, '0')}`;
+
+        let state = {
+            activeTab: 'options',
+            floorId: 'f10',
+            balconyId: 'normal',
+            balconyPrice: 5100000,
+            singleSelections: {
+                aircon: 'ac_none',
+                induction: 'ind_none',
+                oven: 'ovn_none',
+                dishwasher: 'dw_none',
+                fridge: 'fr_none',
+                flooring: 'fl_none',
+                mid_door: 'md_none',
+                closet: 'cl_none'
+            },
+            multiSelections: [],
+            useMidLoan: true,
+            taxType: 'first',
+            midRate: 4.0,
+            loanAmount: 300000000,
+            loanRate: 4.0,
+            loanYears: 30,
+            loanMethod: 'equal_pi',
+            calYear: todayObj.getFullYear(),
+            calMonth: todayObj.getMonth() + 1,
+            // 실제 입금 완료 기록장 [{ id, date, category, amount, memo, linkedSlotId }]
+            paymentLogs: []
+        };
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                state = { ...state, ...parsed };
+            } catch (e) {
+                console.warn('저장 데이터 로드 실패:', e);
+            }
+        }
+
+        function saveStateToLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('로컬 저장 실패:', e);
+            }
+        }
+
+        const formatKRW = (num) => Math.round(num).toLocaleString('ko-KR') + '원';
+        const formatMan = (num) => (num === 0 ? '0원' : '+' + (num / 10000).toLocaleString('ko-KR') + '만');
+
+        // =========================================================================
+        // 3. 탭 전환 제어
+        // =========================================================================
+        function switchTab(tabKey) {
+            state.activeTab = tabKey;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabKey}`);
+            if (target) target.classList.remove('hidden');
+
+            if (tabKey === 'options') {
+                document.body.classList.add('tab-options-active');
+                document.getElementById('mobile-cart-bar')?.classList.remove('hidden');
+            } else {
+                document.body.classList.remove('tab-options-active');
+                document.getElementById('mobile-cart-bar')?.classList.add('hidden');
+                toggleMobileSheet(false);
+            }
+
+            document.querySelectorAll('.pc-tab-btn').forEach(btn => {
+                const isTarget = btn.dataset.tabBtn === tabKey;
+                btn.className = isTarget
+                    ? 'pc-tab-btn py-2 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0e6ca5] text-white shadow-xs'
+                    : 'pc-tab-btn py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/80';
+            });
+
+            document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+                const key = btn.dataset.mobTab;
+                if (key === 'home') return;
+                if (key === tabKey) {
+                    btn.classList.remove('text-slate-400', 'font-semibold');
+                    btn.classList.add('text-[#0e6ca5]', 'font-extrabold');
+                } else {
+                    btn.classList.add('text-slate-400', 'font-semibold');
+                    btn.classList.remove('text-[#0e6ca5]', 'font-extrabold');
+                }
+            });
+
+            const homeCircle = document.getElementById('mob-home-circle');
+            if (homeCircle) {
+                if (tabKey === 'home') {
+                    homeCircle.classList.remove('bg-[#0e6ca5]');
+                    homeCircle.classList.add('bg-[#3B82F6]', 'scale-105');
+                } else {
+                    homeCircle.classList.add('bg-[#0e6ca5]');
+                    homeCircle.classList.remove('bg-[#3B82F6]', 'scale-105');
+                }
+            }
+
+            saveStateToLocal();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 4. 옵션 UI 렌더링 및 선택 로직
+        // =========================================================================
+        function renderOptionsUI() {
+            const floorContainer = document.getElementById('floor-selector');
+            floorContainer.innerHTML = FLOOR_DATA.map(f => {
+                const active = state.floorId === f.id;
+                return `
+                    <button type="button" onclick="selectFloor('${f.id}')" class="option-card ${active ? 'selected' : 'border-slate-200 bg-white'} border rounded-xl p-2.5 text-left">
+                        <div class="text-xs font-extrabold ${active ? 'text-[#0e6ca5]' : 'text-slate-800'}">${f.label}</div>
+                        <div class="text-[11px] font-bold text-slate-500 mt-0.5">${(f.total / 10000).toLocaleString()}만 원</div>
+                    </button>
+                `;
+            }).join('');
+
+            const balContainer = document.getElementById('balcony-selector');
+            balContainer.innerHTML = BALCONY_DATA.map(b => {
+                const active = state.balconyId === b.id;
+                return `
+                    <button type="button" onclick="selectBalcony('${b.id}')" class="option-card ${active ? 'selected' : 'border-slate-200 bg-white'} border rounded-xl p-3 text-left">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-extrabold ${active ? 'text-[#0e6ca5]' : 'text-slate-800'}">${b.label}</span>
+                            <span class="text-xs font-black text-blue-700">+${(b.price / 10000).toLocaleString()}만</span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">${b.desc}</div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('appliance-options-container').innerHTML = APPLIANCE_GROUPS.map(g => renderGroupHTML(g)).join('');
+            document.getElementById('interior-options-container').innerHTML = INTERIOR_GROUPS.map(g => renderGroupHTML(g)).join('');
+        }
+
+        function renderGroupHTML(group) {
+            const multiSet = new Set(state.multiSelections);
+            const itemsHTML = group.items.map(item => {
+                const isSelected = group.multi
+                    ? multiSet.has(item.id)
+                    : state.singleSelections[group.id] === item.id;
+
+                return `
+                    <div onclick="handleOptionClick('${group.id}', '${item.id}', ${!!group.multi})" class="option-card ${isSelected ? 'selected' : 'border-slate-200 bg-white hover:border-slate-300'} border rounded-xl p-3 cursor-pointer flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? 'border-[#3B82F6] bg-[#3B82F6]' : 'border-slate-300'}">
+                                ${isSelected ? '<div class="w-1.5 h-1.5 rounded-full bg-white"></div>' : ''}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-900 truncate">${item.name}</div>
+                                <div class="text-[11px] text-slate-500 truncate">${item.sub}</div>
+                            </div>
+                        </div>
+                        <div class="text-xs font-extrabold shrink-0 ${item.price === 0 ? 'text-slate-400' : 'text-[#0e6ca5]'}">
+                            ${formatMan(item.price)}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="bg-slate-50/70 rounded-xl p-3.5 border border-slate-200/70">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-extrabold text-slate-900">${group.title}</span>
+                        <span class="text-[10px] text-slate-500">${group.baseNote}</span>
+                    </div>
+                    <div class="space-y-1.5 mt-2">${itemsHTML}</div>
+                </div>
+            `;
+        }
+
+        function selectFloor(id) {
+            state.floorId = id;
+            renderOptionsUI();
+            recalculateAll();
+        }
+
+        function selectBalcony(id) {
+            state.balconyId = id;
+            state.balconyPrice = BALCONY_DATA.find(b => b.id === id).price;
+            renderOptionsUI();
+            recalculateAll();
+        }
+
+        function handleOptionClick(groupId, itemId, isMulti) {
+            if (isMulti) {
+                const s = new Set(state.multiSelections);
+                if (s.has(itemId)) s.delete(itemId);
+                else s.add(itemId);
+                state.multiSelections = Array.from(s);
+            } else {
+                state.singleSelections[groupId] = itemId;
+            }
+            renderOptionsUI();
+            recalculateAll();
+        }
+
+        function togglePackage(pkgKey) {
+            const pkgItems = [];
+            INTERIOR_GROUPS.forEach(g => {
+                if (g.multi) {
+                    g.items.forEach(it => { if (it.pkg === pkgKey) pkgItems.push(it.id); });
+                }
+            });
+            const s = new Set(state.multiSelections);
+            const allSelected = pkgItems.every(id => s.has(id));
+            if (allSelected) {
+                pkgItems.forEach(id => s.delete(id));
+            } else {
+                pkgItems.forEach(id => s.add(id));
+            }
+            state.multiSelections = Array.from(s);
+            renderOptionsUI();
+            recalculateAll();
+        }
+
+        function resetAllOptions() {
+            state.floorId = 'f10';
+            state.balconyId = 'normal';
+            state.balconyPrice = 5100000;
+            state.singleSelections = {
+                aircon: 'ac_none', induction: 'ind_none', oven: 'ovn_none',
+                dishwasher: 'dw_none', fridge: 'fr_none', flooring: 'fl_none',
+                mid_door: 'md_none', closet: 'cl_none'
+            };
+            state.multiSelections = [];
+            renderOptionsUI();
+            recalculateAll();
+            showToast('옵션이 초기화되었습니다. (납부 완료 기록은 유지됩니다)');
+        }
+
+        // =========================================================================
+        // 5. 전체 금액 · 세금 · 대출 · 납부 완료 기록 통합 재계산
+        // =========================================================================
+        function recalculateAll() {
+            const floorObj = FLOOR_DATA.find(f => f.id === state.floorId);
+            const lineLabel = state.balconyId === 'normal' ? '일반라인(510만)' : '측세대(780만)';
+            const multiSet = new Set(state.multiSelections);
+
+            let rawOptionTotal = 0;
+            const selectedTags = [];
+
+            APPLIANCE_GROUPS.concat(INTERIOR_GROUPS).forEach(group => {
+                if (group.multi) {
+                    group.items.forEach(item => {
+                        if (multiSet.has(item.id)) {
+                            rawOptionTotal += item.price;
+                            selectedTags.push(item.name);
+                        }
+                    });
+                } else {
+                    const selId = state.singleSelections[group.id];
+                    const item = group.items.find(it => it.id === selId);
+                    if (item && item.price > 0) {
+                        rawOptionTotal += item.price;
+                        selectedTags.push(item.name);
+                    }
+                }
+            });
+
+            const hasLiving = ['lv_ceiling', 'lv_artwall', 'lv_sheet'].every(id => multiSet.has(id));
+            const hasKitchen = ['kt_luxury', 'kt_island'].every(id => multiSet.has(id));
+            const hasBath = ['bt_master', 'bt_common'].every(id => multiSet.has(id));
+
+            let discountTotal = 0;
+            if (hasLiving) discountTotal += 300000;
+            if (hasKitchen) discountTotal += 400000;
+            if (hasBath) discountTotal += 200000;
+
+            updatePackageVisual('living', hasLiving, '거실 패키지');
+            updatePackageVisual('kitchen', hasKitchen, '주방 패키지');
+            updatePackageVisual('bath', hasBath, '욕실 패키지');
+
+            const finalOptionTotal = rawOptionTotal - discountTotal;
+            const grandSupplyTotal = floorObj.total + state.balconyPrice + finalOptionTotal;
+
+            // [탭 1] PC & 모바일 요약 업데이트
+            document.getElementById('pc-summary-subtitle').textContent = `84A ${floorObj.label} · ${lineLabel}`;
+            document.getElementById('pc-total-price').textContent = grandSupplyTotal.toLocaleString('ko-KR');
+            document.getElementById('pc-base-price').textContent = formatKRW(floorObj.total);
+            document.getElementById('pc-line-label').textContent = state.balconyId === 'normal' ? '일반라인' : '측세대';
+            document.getElementById('pc-balcony-price').textContent = formatKRW(state.balconyPrice);
+            document.getElementById('pc-option-price').textContent = formatKRW(finalOptionTotal);
+
+            const discBadge = document.getElementById('pc-discount-badge');
+            if (discountTotal > 0) {
+                discBadge.textContent = `패키지 -${discountTotal / 10000}만`;
+                discBadge.classList.remove('hidden');
+            } else {
+                discBadge.classList.add('hidden');
+            }
+
+            document.getElementById('selected-count').textContent = selectedTags.length;
+            const tagHTML = selectedTags.length === 0
+                ? `<span class="text-xs text-slate-500 italic">선택된 추가 유상옵션이 없습니다.</span>`
+                : selectedTags.map(t => `<span class="text-[11px] bg-white text-[#0e6ca5] border border-[#0e6ca5]/30 shadow-2xs font-semibold px-2.5 py-0.5 rounded-md">${t}</span>`).join('');
+            document.getElementById('selected-tags-list').innerHTML = tagHTML;
+            document.getElementById('mobile-selected-tags-list').innerHTML = tagHTML;
+
+            document.getElementById('mobile-opt-price').textContent = formatKRW(finalOptionTotal);
+            document.getElementById('mobile-total-price').textContent = formatKRW(grandSupplyTotal);
+            document.getElementById('mobile-detail-floor').textContent = `84A ${floorObj.label} · ${lineLabel}`;
+            document.getElementById('mobile-detail-base').textContent = formatKRW(floorObj.total);
+            document.getElementById('mobile-detail-balcony').textContent = formatKRW(state.balconyPrice);
+            document.getElementById('mobile-detail-option').textContent = formatKRW(finalOptionTotal);
+            document.getElementById('mobile-selected-count').textContent = selectedTags.length;
+
+            // [탭 4] 취득세 및 등기 부대비용 계산
+            let taxRate = 0.01;
+            let discountTax = 0;
+            if (state.taxType === 'multi') {
+                taxRate = 0.08;
+            } else {
+                if (grandSupplyTotal <= 600000000) taxRate = 0.01;
+                else if (grandSupplyTotal <= 900000000) taxRate = ((grandSupplyTotal / 100000000) * (2 / 3) - 3) / 100;
+                else taxRate = 0.03;
+                if (state.taxType === 'first') discountTax = 2000000;
+            }
+
+            const rawMainTax = Math.round(grandSupplyTotal * taxRate);
+            const mainTaxAfterDiscount = Math.max(0, rawMainTax - discountTax);
+            const eduTax = Math.round(mainTaxAfterDiscount * 0.1);
+            const regCost = 1250000;
+            const totalTaxAndReg = mainTaxAfterDiscount + eduTax + regCost;
+
+            document.getElementById('tax-base-amount').textContent = formatKRW(grandSupplyTotal);
+            document.getElementById('tax-rate-label').textContent = `${(taxRate * 100).toFixed(2)}%`;
+            document.getElementById('tax-main-val').textContent = formatKRW(rawMainTax);
+            document.getElementById('tax-edu-val').textContent = formatKRW(eduTax);
+            document.getElementById('tax-reg-val').textContent = formatKRW(regCost);
+            document.getElementById('tax-grand-total').textContent = totalTaxAndReg.toLocaleString('ko-KR');
+
+            const discRow = document.getElementById('tax-discount-row');
+            if (state.taxType === 'first') {
+                discRow.classList.remove('hidden');
+                document.getElementById('tax-discount-val').textContent = `-${Math.min(rawMainTax, 2000000).toLocaleString()}원`;
+            } else {
+                discRow.classList.add('hidden');
+            }
+
+            // [탭 2] 계약금 분할(1차 1천만 / 2차 나머지) + 중도금 + 잔금 + 부대비용 스케줄
+            state.useMidLoan = document.getElementById('mid-loan-toggle').checked;
+            const totalDownPayment = Math.round(grandSupplyTotal * 0.10);
+            const down1Amount = 10000000;
+            const down2Amount = Math.max(0, totalDownPayment - down1Amount);
+            const midEachAmount = Math.round(grandSupplyTotal * 0.15);
+            const finalBalanceAmount = grandSupplyTotal - totalDownPayment - (midEachAmount * 4);
+
+            const scheduleSlots = [
+                { id: 'down1', name: '계약금 1차 (정액 1천만)', defaultDate: todayISO, displayDate: '계약일 (직접 입력 가능)', amount: down1Amount, isMid: false, note: '줍줍 계약 시 1차 정액 입금' },
+                { id: 'down2', name: '계약금 2차 (10% 중 나머지)', defaultDate: todayISO, displayDate: '약정일 (직접 입력 가능)', amount: down2Amount, isMid: false, note: '총 계약금 10% 중 1차 제외 잔액' },
+                { id: 'mid1', name: '중도금 1차 (15%)', defaultDate: '2027-06-15', displayDate: '2027.06.15', amount: midEachAmount, isMid: true, monthsToMoveIn: 29, note: '중도금 대출 1회차' },
+                { id: 'mid2', name: '중도금 2차 (15%)', defaultDate: '2028-01-15', displayDate: '2028.01.15', amount: midEachAmount, isMid: true, monthsToMoveIn: 22, note: '중도금 대출 2회차' },
+                { id: 'mid3', name: '중도금 3차 (15%)', defaultDate: '2028-09-15', displayDate: '2028.09.15', amount: midEachAmount, isMid: true, monthsToMoveIn: 14, note: '중도금 대출 3회차' },
+                { id: 'mid4', name: '중도금 4차 (15%)', defaultDate: '2029-05-15', displayDate: '2029.05.15', amount: midEachAmount, isMid: true, monthsToMoveIn: 6, note: '중도금 대출 4회차' },
+                { id: 'final', name: '잔금 (30%)', defaultDate: '2029-11-15', displayDate: '2029.11.15 (예정)', amount: finalBalanceAmount, isMid: false, note: '입주 지정기간 내 납부' },
+                { id: 'tax_reg', name: '취득세 · 등기 부대비용', defaultDate: '2029-11-15', displayDate: '입주 시점 (직접 입력 가능)', amount: totalTaxAndReg, isMid: false, note: '취득세 + 지방교육세 + 등기비' }
+            ];
+
+            window.__CURRENT_SLOTS__ = scheduleSlots;
+
+            let preMoveInCash = totalDownPayment + (state.useMidLoan ? 0 : midEachAmount * 4);
+            document.getElementById('sched-down-total').textContent = formatKRW(totalDownPayment);
+            document.getElementById('sched-final-cash').textContent = formatKRW(finalBalanceAmount);
+            document.getElementById('sched-tax-cash').textContent = formatKRW(totalTaxAndReg);
+
+            const schedHTML = scheduleSlots.map(slot => {
+                const myCash = (slot.isMid && state.useMidLoan) ? 0 : slot.amount;
+                const linkedLog = state.paymentLogs.find(l => l.linkedSlotId === slot.id);
+                const isPaid = !!linkedLog;
+
+                return `
+                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-xl border ${isPaid ? 'border-emerald-300 bg-emerald-50/50' : (slot.id === 'final' ? 'border-blue-200 bg-blue-50/40' : 'border-slate-200/80 bg-slate-50/60')} transition">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <input type="checkbox" ${isPaid ? 'checked' : ''} onchange="toggleSlotPaid('${slot.id}')" class="mt-1 w-4 h-4 accent-[#0e6ca5] rounded cursor-pointer shrink-0" title="납부 완료 체크">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-xs font-extrabold ${isPaid ? 'line-through text-slate-400' : 'text-slate-900'}">${slot.name}</span>
+                                    ${isPaid
+                                        ? `<span class="text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">✓ ${linkedLog.date} 입금완료</span>`
+                                        : `<span class="text-[10px] font-bold text-slate-500 bg-white px-1.5 py-0.5 rounded border border-slate-200">${slot.displayDate}</span>`
+                                    }
+                                </div>
+                                <div class="text-[11px] text-slate-500 mt-0.5 truncate">${slot.note}</div>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-[10px] font-semibold text-slate-400">${isPaid ? '실제 납부액' : '필요 현금'}</div>
+                            <div class="text-xs sm:text-sm font-black ${isPaid ? 'text-emerald-700' : (myCash === 0 ? 'text-blue-600' : 'text-slate-900')}">
+                                ${isPaid ? formatKRW(linkedLog.amount) : (myCash === 0 ? '대출 실행 (0원)' : formatKRW(myCash))}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('payment-schedule-list').innerHTML = schedHTML;
+
+            // [탭 5] 중도금 대출 이자 & 잔금대출 월 원리금 계산
+            state.midRate = parseFloat(document.getElementById('mid-rate-slider').value);
+            document.getElementById('mid-rate-display').textContent = `연 ${state.midRate.toFixed(1)}%`;
+
+            let midTotalPrincipal = 0;
+            let midTotalInterest = 0;
+            const midBreakdownHTML = scheduleSlots.filter(s => s.isMid).map(s => {
+                const p = state.useMidLoan ? s.amount : 0;
+                const interest = Math.round(p * (state.midRate / 100) * (s.monthsToMoveIn / 12));
+                midTotalPrincipal += p;
+                midTotalInterest += interest;
+                return `<div class="flex justify-between"><span>${s.name} (${s.monthsToMoveIn}개월분)</span><span class="font-bold text-slate-800">${formatKRW(interest)}</span></div>`;
+            }).join('');
+
+            document.getElementById('mid-loan-principal').textContent = formatKRW(midTotalPrincipal);
+            document.getElementById('mid-loan-total-interest').textContent = formatKRW(midTotalInterest);
+            document.getElementById('mid-interest-breakdown').innerHTML = state.useMidLoan
+                ? midBreakdownHTML
+                : `<div class="text-slate-400 italic">중도금 자납 선택 시 중도금 대출 이자는 0원입니다.</div>`;
+
+            state.loanAmount = parseInt(document.getElementById('loan-amount-slider').value, 10);
+            state.loanRate = parseFloat(document.getElementById('loan-rate-slider').value);
+            const months = state.loanYears * 12;
+            const monthlyRate = (state.loanRate / 100) / 12;
+
+            document.getElementById('loan-amount-label').textContent = `${(state.loanAmount / 100000000).toFixed(1)}억 원 (${(state.loanAmount / 10000).toLocaleString()}만)`;
+            document.getElementById('loan-rate-label').textContent = `연 ${state.loanRate.toFixed(1)}%`;
+
+            let monthlyPayment = 0;
+            let firstPrincipal = 0;
+            let firstInterest = Math.round(state.loanAmount * monthlyRate);
+
+            if (state.loanMethod === 'equal_pi') {
+                const factor = Math.pow(1 + monthlyRate, months);
+                monthlyPayment = Math.round(state.loanAmount * (monthlyRate * factor) / (factor - 1));
+                firstPrincipal = monthlyPayment - firstInterest;
+                document.getElementById('loan-method-desc').textContent = '원리금균등';
+            } else {
+                firstPrincipal = Math.round(state.loanAmount / months);
+                monthlyPayment = firstPrincipal + firstInterest;
+                document.getElementById('loan-method-desc').textContent = '원금균등 첫 달 기준';
+            }
+
+            const totalAllExpenses = grandSupplyTotal + totalTaxAndReg + midTotalInterest;
+            const netEquityNeeded = Math.max(0, totalAllExpenses - state.loanAmount);
+
+            document.getElementById('monthly-payment-result').textContent = monthlyPayment.toLocaleString('ko-KR');
+            document.getElementById('monthly-first-principal').textContent = formatKRW(firstPrincipal);
+            document.getElementById('monthly-first-interest').textContent = formatKRW(firstInterest);
+            document.getElementById('net-equity-needed').textContent = formatKRW(netEquityNeeded);
+
+            // 실제 납부 완료 합계 & 진행률(%) 계산 (납부 금액 기준 퍼센트)
+            const totalPaidAmount = state.paymentLogs.reduce((acc, cur) => acc + (Number(cur.amount) || 0), 0);
+            const remainingTotal = Math.max(0, totalAllExpenses - totalPaidAmount);
+            const paidPct = totalAllExpenses > 0 ? Math.min(100, (totalPaidAmount / totalAllExpenses) * 100) : 0;
+
+            document.getElementById('paid-total-display').textContent = formatKRW(totalPaidAmount);
+            document.getElementById('all-target-display').textContent = formatKRW(totalAllExpenses);
+            document.getElementById('remaining-total-display').textContent = formatKRW(remainingTotal);
+            document.getElementById('paid-percent-label').textContent = `납부 진행률 ${paidPct.toFixed(1)}%`;
+            document.getElementById('paid-count-label').textContent = `완료된 납부 기록 ${state.paymentLogs.length}건`;
+            document.getElementById('paid-progress-bar').style.width = `${paidPct}%`;
+            document.getElementById('ledger-total-badge').textContent = `총 ${formatKRW(totalPaidAmount)} 납부됨`;
+
+            renderPaymentLedger();
+            renderCalendar();
+
+            // [탭 3] 종합 자금 리포트(홈) 동기화
+            document.getElementById('home-spec-badge').textContent = `84A ${floorObj.label} · ${state.balconyId === 'normal' ? '일반라인' : '측세대'} · 옵션 ${selectedTags.length}개`;
+            document.getElementById('home-grand-total').textContent = totalAllExpenses.toLocaleString('ko-KR');
+            document.getElementById('home-paid-pct').textContent = `${paidPct.toFixed(1)}% 완료`;
+            document.getElementById('home-paid-amount').textContent = formatKRW(totalPaidAmount);
+            document.getElementById('home-remain-amount').textContent = formatKRW(remainingTotal);
+
+            document.getElementById('home-step1-cash').textContent = formatKRW(preMoveInCash);
+            document.getElementById('home-step1-down2').textContent = formatKRW(down2Amount);
+            document.getElementById('home-step1-mid').textContent = state.useMidLoan ? '대출 실행 (자납 0원)' : formatKRW(midEachAmount * 4);
+
+            const moveInTotalCash = finalBalanceAmount + totalTaxAndReg + midTotalInterest;
+            document.getElementById('home-step2-cash').textContent = formatKRW(moveInTotalCash);
+            document.getElementById('home-step2-bal').textContent = formatKRW(finalBalanceAmount);
+            document.getElementById('home-step2-tax').textContent = formatKRW(totalTaxAndReg);
+            document.getElementById('home-step2-midint').textContent = formatKRW(midTotalInterest);
+
+            document.getElementById('home-step3-monthly').innerHTML = `${monthlyPayment.toLocaleString('ko-KR')}원<span class="text-xs font-semibold text-slate-500"> /월</span>`;
+            document.getElementById('home-step3-principal').textContent = formatKRW(state.loanAmount);
+            document.getElementById('home-step3-terms').textContent = `연 ${state.loanRate.toFixed(1)}% · ${state.loanYears}년`;
+            document.getElementById('home-step3-netcash').textContent = formatKRW(netEquityNeeded);
+
+            saveStateToLocal();
+        }
+
+        // =========================================================================
+        // 6. 납부 완료 기록 추가 / 체크박스 토글 / 달력 렌더링
+        // =========================================================================
+        function toggleSlotPaid(slotId) {
+            const existingIdx = state.paymentLogs.findIndex(l => l.linkedSlotId === slotId);
+            if (existingIdx >= 0) {
+                state.paymentLogs.splice(existingIdx, 1);
+                showToast('납부 완료 체크가 해제되었습니다.');
+                recalculateAll();
+                return;
+            }
+
+            const slot = (window.__CURRENT_SLOTS__ || []).find(s => s.id === slotId);
+            if (!slot) return;
+
+            const defaultPayAmt = (slot.isMid && state.useMidLoan) ? 0 : slot.amount;
+            const inputDate = document.getElementById('custom-pay-date')?.value || todayISO;
+
+            state.paymentLogs.push({
+                id: 'log_' + Date.now(),
+                date: inputDate,
+                category: slot.name,
+                amount: defaultPayAmt,
+                memo: '체크리스트 완료 처리',
+                linkedSlotId: slot.id
+            });
+
+            const [y, m] = inputDate.split('-').map(Number);
+            if (y && m) { state.calYear = y; state.calMonth = m; }
+
+            showToast(`${slot.name} (${inputDate}) 납부 완료로 기록되었습니다!`);
+            recalculateAll();
+        }
+
+        function onCustomCategoryChange() {
+            const cat = document.getElementById('custom-pay-category').value;
+            const amtInput = document.getElementById('custom-pay-amount');
+            const slots = window.__CURRENT_SLOTS__ || [];
+
+            if (cat === '계약금 1차') amtInput.value = 10000000;
+            else if (cat === '계약금 2차') {
+                const s2 = slots.find(s => s.id === 'down2');
+                if (s2) amtInput.value = s2.amount;
+            } else if (cat === '취득세 납부') {
+                const st = slots.find(s => s.id === 'tax_reg');
+                if (st) amtInput.value = st.amount;
+            }
+        }
+
+        function addCustomPaymentLog() {
+            const dateVal = document.getElementById('custom-pay-date').value || todayISO;
+            const catVal = document.getElementById('custom-pay-category').value;
+            const amtVal = parseInt(document.getElementById('custom-pay-amount').value, 10);
+            const memoVal = document.getElementById('custom-pay-memo').value.trim();
+
+            if (!amtVal || amtVal <= 0) {
+                showToast('입금 금액을 정확히 입력해 주세요!');
+                return;
+            }
+
+            let linkedSlotId = null;
+            if (catVal === '계약금 1차' && !state.paymentLogs.some(l => l.linkedSlotId === 'down1')) linkedSlotId = 'down1';
+            if (catVal === '계약금 2차' && !state.paymentLogs.some(l => l.linkedSlotId === 'down2')) linkedSlotId = 'down2';
+            if (catVal === '취득세 납부' && !state.paymentLogs.some(l => l.linkedSlotId === 'tax_reg')) linkedSlotId = 'tax_reg';
+
+            state.paymentLogs.push({
+                id: 'log_' + Date.now(),
+                date: dateVal,
+                category: catVal,
+                amount: amtVal,
+                memo: memoVal || '직접 입력 기록',
+                linkedSlotId
+            });
+
+            document.getElementById('custom-pay-amount').value = '';
+            document.getElementById('custom-pay-memo').value = '';
+
+            const [y, m] = dateVal.split('-').map(Number);
+            if (y && m) { state.calYear = y; state.calMonth = m; }
+
+            showToast(`${dateVal} · ${catVal} (${formatKRW(amtVal)}) 기록 완료!`);
+            recalculateAll();
+        }
+
+        function deletePaymentLog(logId) {
+            state.paymentLogs = state.paymentLogs.filter(l => l.id !== logId);
+            showToast('해당 납부 기록이 삭제되었습니다.');
+            recalculateAll();
+        }
+
+        function renderPaymentLedger() {
+            const container = document.getElementById('payment-ledger-list');
+            if (state.paymentLogs.length === 0) {
+                container.innerHTML = `<div class="text-slate-400 italic text-center py-4">아직 납부 완료로 기록된 내역이 없습니다. 위 체크리스트를 누르거나 날짜·금액을 직접 등록해 보세요!</div>`;
+                return;
+            }
+
+            const sorted = [...state.paymentLogs].sort((a, b) => a.date.localeCompare(b.date));
+            container.innerHTML = sorted.map(log => `
+                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/90 rounded-xl px-3.5 py-2.5">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-extrabold bg-[#0e6ca5] text-white px-2 py-0.5 rounded-md">${log.date}</span>
+                            <span class="text-xs font-extrabold text-slate-900 truncate">${log.category}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-0.5 truncate">${log.memo}</div>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <span class="text-xs sm:text-sm font-black text-emerald-700">${formatKRW(log.amount)}</span>
+                        <button type="button" onclick="deletePaymentLog('${log.id}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5 rounded" title="삭제">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeCalendarMonth(delta) {
+            state.calMonth += delta;
+            if (state.calMonth > 12) { state.calMonth = 1; state.calYear++; }
+            if (state.calMonth < 1) { state.calMonth = 12; state.calYear--; }
+            renderCalendar();
+            saveStateToLocal();
+        }
+
+        function jumpToScheduleDate(yr, mo) {
+            state.calYear = yr;
+            state.calMonth = mo;
+            renderCalendar();
+            saveStateToLocal();
+        }
+
+        function renderCalendar() {
+            const yr = state.calYear;
+            const mo = state.calMonth;
+            document.getElementById('calendar-month-title').textContent = `${yr}년 ${mo}월`;
+
+            const firstDay = new Date(yr, mo - 1, 1).getDay();
+            const lastDate = new Date(yr, mo, 0).getDate();
+
+            const monthPaidLogs = state.paymentLogs.filter(log => {
+                const [ly, lm] = log.date.split('-').map(Number);
+                return ly === yr && lm === mo;
+            });
+
+            const monthPlanned = (window.__CURRENT_SLOTS__ || []).filter(s => {
+                if (s.id === 'down1' || s.id === 'down2' || s.id === 'tax_reg') return false;
+                const [sy, sm] = s.defaultDate.split('-').map(Number);
+                return sy === yr && sm === mo;
+            });
+
+            let gridHTML = '';
+            for (let i = 0; i < firstDay; i++) gridHTML += `<div></div>`;
+
+            for (let day = 1; day <= lastDate; day++) {
+                const paidOnDay = monthPaidLogs.filter(l => parseInt(l.date.split('-')[2], 10) === day);
+                const planOnDay = monthPlanned.find(p => parseInt(p.defaultDate.split('-')[2], 10) === day);
+
+                let cellClass = 'h-9 rounded-lg flex flex-col items-center justify-center relative font-semibold text-slate-700 cursor-pointer hover:bg-slate-100';
+                if (paidOnDay.length > 0) {
+                    cellClass = 'h-9 rounded-lg flex flex-col items-center justify-center relative font-extrabold bg-[#0e6ca5] text-white shadow-xs cursor-pointer';
+                } else if (planOnDay) {
+                    cellClass = 'h-9 rounded-lg flex flex-col items-center justify-center relative font-extrabold bg-[#d8eaf1] text-[#0e6ca5] border border-[#0e6ca5]/30 cursor-pointer';
+                }
+
+                const dateISO = `${yr}-${String(mo).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                gridHTML += `
+                    <div onclick="selectCalendarDate('${dateISO}')" class="${cellClass}">
+                        <span>${day}</span>
+                        ${paidOnDay.length > 0 ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 mt-0.5"></span>` : (planOnDay ? `<span class="w-1.5 h-1.5 rounded-full bg-[#0e6ca5] mt-0.5"></span>` : '')}
+                    </div>
+                `;
+            }
+            document.getElementById('calendar-days-grid').innerHTML = gridHTML;
+
+            const evBox = document.getElementById('calendar-month-events');
+            const items = [];
+            monthPaidLogs.forEach(l => {
+                items.push(`
+                    <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+                        <span class="font-extrabold text-emerald-800">✅ ${l.date} · ${l.category}</span>
+                        <span class="text-[11px] font-black text-emerald-700">${formatKRW(l.amount)}</span>
+                    </div>
+                `);
+            });
+            monthPlanned.forEach(p => {
+                items.push(`
+                    <div class="flex items-center justify-between bg-blue-50/80 border border-blue-200 rounded-lg px-3 py-2">
+                        <span class="font-extrabold text-[#0e6ca5]">📌 ${p.defaultDate} · ${p.name}</span>
+                        <span class="text-[11px] font-bold text-slate-600">예정일</span>
+                    </div>
+                `);
+            });
+
+            evBox.innerHTML = items.length > 0
+                ? items.join('')
+                : `<div class="text-slate-400 text-center py-1">이달의 입금 기록이나 예정 일정이 없습니다. (날짜 클릭 시 입력란에 자동 세팅)</div>`;
+        }
+
+        function selectCalendarDate(dateISO) {
+            const dateInput = document.getElementById('custom-pay-date');
+            if (dateInput) {
+                dateInput.value = dateISO;
+                showToast(`${dateISO} 날짜가 아래 입금 기록란에 선택되었습니다.`);
+            }
+        }
+
+        function updatePackageVisual(pkgKey, isApplied, label) {
+            const box = document.getElementById(`${pkgKey}-pkg-box`);
+            const badge = document.getElementById(`${pkgKey}-pkg-badge`);
+            const btn = document.getElementById(`btn-pkg-${pkgKey}`);
+
+            if (isApplied) {
+                box.classList.remove('border-slate-200');
+                box.classList.add('border-[#3B82F6]', 'bg-blue-50/30');
+                badge.classList.remove('hidden');
+                btn.textContent = `${label} 해제`;
+                btn.className = 'w-full text-xs font-bold px-3 py-1.5 rounded-lg bg-[#3B82F6] text-white hover:bg-[#2563EB] transition';
+            } else {
+                box.classList.add('border-slate-200');
+                box.classList.remove('border-[#3B82F6]', 'bg-blue-50/30');
+                badge.classList.add('hidden');
+                btn.textContent = `${label} 일괄 담기`;
+                btn.className = 'w-full text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0e6ca5] text-white hover:bg-[#0b5684] transition';
+            }
+        }
+
+        function setTaxType(type) {
+            state.taxType = type;
+            ['first', 'one', 'multi'].forEach(t => {
+                const btn = document.getElementById(`tax-btn-${t}`);
+                btn.className = t === type
+                    ? 'tax-type-btn p-3 rounded-xl border-2 border-[#3B82F6] bg-blue-50 text-left transition'
+                    : 'tax-type-btn p-3 rounded-xl border border-slate-200 bg-white text-left transition';
+            });
+            recalculateAll();
+        }
+
+        function applyLoanPreset(rate, years) {
+            document.getElementById('loan-rate-slider').value = rate;
+            setLoanYears(years);
+            showToast(`연 ${rate}% · ${years}년 조건이 적용되었습니다.`);
+        }
+
+        function setLoanYears(yrs) {
+            state.loanYears = yrs;
+            [20, 30, 40].forEach(y => {
+                const btn = document.getElementById(`loan-yr-${y}`);
+                btn.className = y === yrs
+                    ? 'loan-yr-btn py-1.5 rounded-lg border-2 border-[#3B82F6] bg-blue-50 text-xs font-extrabold text-[#0e6ca5]'
+                    : 'loan-yr-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600';
+            });
+            recalculateAll();
+        }
+
+        function setLoanMethod(mt) {
+            state.loanMethod = mt;
+            ['equal_pi', 'equal_p'].forEach(m => {
+                const btn = document.getElementById(`loan-mt-${m}`);
+                btn.className = m === mt
+                    ? 'loan-mt-btn py-1.5 rounded-lg border-2 border-[#3B82F6] bg-blue-50 text-xs font-extrabold text-[#0e6ca5]'
+                    : 'loan-mt-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600';
+            });
+            recalculateAll();
+        }
+
+        function toggleMobileSheet(forceState) {
+            const detail = document.getElementById('mobile-sheet-detail');
+            const backdrop = document.getElementById('mobile-sheet-backdrop');
+            const chevron = document.getElementById('mobile-sheet-chevron');
+            const label = document.getElementById('mobile-sheet-toggle-text');
+            if (!detail) return;
+
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : detail.classList.contains('hidden');
+            if (shouldOpen) {
+                detail.classList.remove('hidden');
+                backdrop.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+                label.textContent = '접기';
+            } else {
+                detail.classList.add('hidden');
+                backdrop.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+                label.textContent = '선택 내역 상세보기';
+            }
+        }
+
+        function copySummaryToClipboard() {
+            const floorObj = FLOOR_DATA.find(f => f.id === state.floorId);
+            const total = document.getElementById('pc-total-price').textContent;
+            const opt = document.getElementById('pc-option-price').textContent;
+            const paid = document.getElementById('paid-total-display').textContent;
+            const remain = document.getElementById('remaining-total-display').textContent;
+            const monthly = document.getElementById('monthly-payment-result').textContent;
+
+            const tags = Array.from(document.querySelectorAll('#selected-tags-list span:not(.italic)')).map(el => el.textContent);
+            const logsText = state.paymentLogs.length
+                ? state.paymentLogs.map(l => `  - ${l.date} | ${l.category}: ${formatKRW(l.amount)}`).join('
+')
+                : '  - 기록 없음';
+
+            const text = `[평택고덕 우미린 84A 자금·가계부 현황]
+• 기준: ${floorObj.label} / ${state.balconyId === 'normal' ? '일반라인' : '측세대'}
+• 총 공급자금: ${total}원 (옵션 ${opt})
+• 선택 옵션: ${tags.length ? tags.join(', ') : '없음'}
+• 납부 완료 합계: ${paid} (잔여 자금: ${remain})
+• 납부 기록:
+${logsText}
+• 예상 월 대출원리금: ${monthly}원`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('옵션 및 납부 현황 전체 내역이 복사되었습니다!');
+            });
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0');
+            setTimeout(() => t.classList.add('opacity-0'), 2200);
+        }
+
+        // =========================================================================
+        // 7. 초기 부팅 (저장된 상태 복원 후 UI 동기화)
+        // =========================================================================
+        loadSavedState();
+
+        // 컨트롤 UI 값 복원
+        document.getElementById('mid-loan-toggle').checked = state.useMidLoan;
+        document.getElementById('mid-rate-slider').value = state.midRate;
+        document.getElementById('loan-amount-slider').value = state.loanAmount;
+        document.getElementById('loan-rate-slider').value = state.loanRate;
+        document.getElementById('custom-pay-date').value = todayISO;
+
+        setTaxType(state.taxType);
+        setLoanYears(state.loanYears);
+        setLoanMethod(state.loanMethod);
+        renderOptionsUI();
+        recalculateAll();
+        onCustomCategoryChange();
+        if (state.activeTab && state.activeTab !== 'options') {
+            switchTab(state.activeTab);
+        }
+    </script>
+</body>
+</html>
